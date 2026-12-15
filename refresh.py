@@ -62,21 +62,29 @@ def workshop():
     mods = json.loads(src[len(prefix):-1])
     if not isinstance(mods,list):
         raise ValueError('Expected a MOD list')
-    link = '**[🧰 MOD 工坊]('+BASE+')**　'
+    link = '**[🧰 MOD Workshop]('+BASE+')**<br>\n'
     if not mods:
-        return link+'首个模组发布后，我会把预览、安装方法和更新记录放在这里。'
+        return link+'My first Steam mod will appear here with screenshots, installation steps, and release notes.'
     item = max(mods,key=lambda m:m['versions'][0]['date'])
     if not re.fullmatch('[a-z0-9][a-z0-9-]{0,69}',item['id']):
         raise ValueError('Invalid MOD id')
     title = escape(' '.join(item['title'].split())[:50])
     for char in ('\\','[',']','*','_','`','~','|','@'):
         title = title.replace(char,'&#'+str(ord(char))+';')
-    return link+f"已发布 {len(mods)} 件作品，最近更新了 [{title}]({BASE}?mod={item['id']})。"
+    latest = f"[{title}]({BASE}?mod={item['id']})"
+    if len(mods) == 1:
+        return link + f"Explore {latest} for screenshots, installation steps, and release notes."
+    return link + f"Browse {len(mods)} Steam mods. The latest update is for {latest}."
+
+def commit_label(values):
+    count = sum(values)
+    return f"{count} public commit" + ("" if count == 1 else "s")
 
 def runner(values):
+    label = commit_label(values)
     parts = ['<svg xmlns="http://www.w3.org/2000/svg" width="960" height="146" viewBox="0 0 960 146" role="img">',
-             f'<title>近 30 天 · {sum(values)} 次个人公开仓库提交</title>',
-             '<desc>从左到右每天一格，薄荷绿代表有提交，金色代表当天至少有四次提交。</desc>',
+             f'<title>{label} in the last 30 days</title>',
+             '<desc>Each tile represents a day, oldest to newest. Mint means one to three commits. Gold means four or more.</desc>',
              """<style>
              .cat{animation:dash 13s linear infinite}
              .bob{animation:hop .52s ease-in-out infinite alternate}
@@ -100,13 +108,13 @@ def runner(values):
                 if rng.random()>.56:
                     rect(x+i,y,3,3,rng.choice(['#40577a','#344866','#8e635a']))
     parts.append('<g class="flash">')
-    for x,y in [(59,69),(415,49),(624,36),(765,65),(843,27),(310,72),(589,83)]:
+    for x,y in [(59,69),(516,49),(624,36),(765,65),(843,27),(310,72),(589,83)]:
         rect(x-3,y,8,2,'#79cecb')
         rect(x,y-3,2,8,'#79cecb')
     parts.append('</g>')
     parts.append('<g font-family="system-ui,sans-serif" font-size="23" font-weight="600">')
-    parts.append('<text x="30" y="39" fill="#e9f2ff">近 30 天</text>')
-    parts.append(f'<text x="153" y="39" fill="#7df4da">{sum(values)} 次公开提交</text></g>')
+    parts.append('<text x="30" y="39" fill="#e9f2ff">Last 30 days</text>')
+    parts.append(f'<text x="216" y="39" fill="#7df4da">{label}</text></g>')
     for i,n in enumerate(values):
         x=32+i*30
         color = '#ffca5e' if n>=4 else '#54dabf' if n else '#334968'
@@ -147,7 +155,7 @@ def main():
     md = md[:md.index(opening)]+opening+'\n'+line+'\n'+md[md.index(closing):]
     readme.write_text(md,encoding='utf-8')
     (ROOT/'assets/activity.svg').write_text(runner(values),encoding='utf-8')
-    print(sum(values),'public commits in the past 30 days')
+    print(commit_label(values), 'in the last 30 days')
 
 if __name__=='__main__':
     main()

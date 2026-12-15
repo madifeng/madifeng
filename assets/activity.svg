@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="146" viewBox="0 0 960 146" role="img">
-<title>近 30 天 · 4 次个人公开仓库提交</title>
-<desc>从左到右每天一格，薄荷绿代表有提交，金色代表当天至少有四次提交。</desc>
+<title>5 public commits in the last 30 days</title>
+<desc>Each tile represents a day, oldest to newest. Mint means one to three commits. Gold means four or more.</desc>
 <style>
              .cat{animation:dash 13s linear infinite}
              .bob{animation:hop .52s ease-in-out infinite alternate}
@@ -252,8 +252,8 @@
 <g class="flash">
 <rect x="56" y="69" width="8" height="2" fill="#79cecb"/>
 <rect x="59" y="66" width="2" height="8" fill="#79cecb"/>
-<rect x="412" y="49" width="8" height="2" fill="#79cecb"/>
-<rect x="415" y="46" width="2" height="8" fill="#79cecb"/>
+<rect x="513" y="49" width="8" height="2" fill="#79cecb"/>
+<rect x="516" y="46" width="2" height="8" fill="#79cecb"/>
 <rect x="621" y="36" width="8" height="2" fill="#79cecb"/>
 <rect x="624" y="33" width="2" height="8" fill="#79cecb"/>
 <rect x="762" y="65" width="8" height="2" fill="#79cecb"/>
@@ -266,8 +266,8 @@
 <rect x="589" y="80" width="2" height="8" fill="#79cecb"/>
 </g>
 <g font-family="system-ui,sans-serif" font-size="23" font-weight="600">
-<text x="30" y="39" fill="#e9f2ff">近 30 天</text>
-<text x="153" y="39" fill="#7df4da">4 次公开提交</text></g>
+<text x="30" y="39" fill="#e9f2ff">Last 30 days</text>
+<text x="216" y="39" fill="#7df4da">5 public commits</text></g>
 <rect x="32" y="107" width="25" height="17" fill="#334968"/>
 <rect x="32" y="107" width="25" height="3" fill="#526989"/>
 <rect x="32" y="124" width="25" height="3" fill="#263950"/>
