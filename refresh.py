@@ -1,22 +1,18 @@
-"""Refresh public project links and the 30-day pixel runner. No third-party services."""
+"""Refresh the 30-day chart from public GitHub commit data."""
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 import json
-import re
 import time
 import urllib.parse
 import urllib.request
-import random
-from html import escape
 
 TZ = timezone(timedelta(hours=8))
-BASE = 'https://madifeng.github.io/mods/'
 ROOT = Path(__file__).parent
 
 def read(url):
     for attempt in range(3):
         try:
-            request = urllib.request.Request(url, headers={'User-Agent':'madifeng-studio-profile'})
+            request = urllib.request.Request(url, headers={'User-Agent':'madifeng-profile'})
             with urllib.request.urlopen(request, timeout=15) as response:
                 return response.read().decode('utf-8')
         except OSError:
@@ -54,108 +50,42 @@ def activity(today):
             break
     return counts
 
-def workshop():
-    src = read(BASE+'catalog.js').strip()
-    prefix = 'window.MDF_MODS = '
-    if not src.startswith(prefix) or not src.endswith(';'):
-        raise ValueError('Invalid public catalog')
-    mods = json.loads(src[len(prefix):-1])
-    if not isinstance(mods,list):
-        raise ValueError('Expected a MOD list')
-    link = '**[🧰 MOD Workshop]('+BASE+')**<br>\n'
-    if not mods:
-        return link+'My first Steam mod will appear here with screenshots, installation steps, and release notes.'
-    item = max(mods,key=lambda m:m['versions'][0]['date'])
-    if not re.fullmatch('[a-z0-9][a-z0-9-]{0,69}',item['id']):
-        raise ValueError('Invalid MOD id')
-    title = escape(' '.join(item['title'].split())[:50])
-    for char in ('\\','[',']','*','_','`','~','|','@'):
-        title = title.replace(char,'&#'+str(ord(char))+';')
-    latest = f"[{title}]({BASE}?mod={item['id']})"
-    if len(mods) == 1:
-        return link + f"Explore {latest} for screenshots, installation steps, and release notes."
-    return link + f"Browse {len(mods)} Steam mods. The latest update is for {latest}."
+def commit_label(value):
+    return f"{value} public commit" + ("" if value == 1 else "s")
 
-def commit_label(values):
-    count = sum(values)
-    return f"{count} public commit" + ("" if count == 1 else "s")
-
-def runner(values):
-    label = commit_label(values)
-    parts = ['<svg xmlns="http://www.w3.org/2000/svg" width="960" height="146" viewBox="0 0 960 146" role="img">',
-             f'<title>{label} in the last 30 days</title>',
-             '<desc>Each tile represents a day, oldest to newest. Mint means one to three commits. Gold means four or more.</desc>',
-             """<style>
-             .cat{animation:dash 13s linear infinite}
-             .bob{animation:hop .52s ease-in-out infinite alternate}
-             .flash{animation:shimmer 2s ease-in-out infinite alternate}
-             @keyframes dash{0%{transform:translateX(-935px)}95%,100%{transform:translateX(0)}}
-             @keyframes hop{to{transform:translateY(-6px)}}
-             @keyframes shimmer{to{opacity:.25}}
-             @media(prefers-reduced-motion:reduce){.cat,.bob,.flash{animation:none}}
-             </style>""",
-             '<rect width="960" height="146" rx="12" fill="#10192e"/>']
-    def rect(x,y,w,h,color):
-        parts.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{color}"/>')
-    rng = random.Random(369)
-    for x in range(0,953,17):
-        h = rng.randrange(9,40)
-        rect(x,102-h,min(16,960-x),h,'#1d2c49')
-        if x%2:
-            rect(x+6,95-h,2,9,'#1d2c49')
-        for y in range(105-h,99,7):
-            for i in (3,9):
-                if rng.random()>.56:
-                    rect(x+i,y,3,3,rng.choice(['#40577a','#344866','#8e635a']))
-    parts.append('<g class="flash">')
-    for x,y in [(59,69),(516,49),(624,36),(765,65),(843,27),(310,72),(589,83)]:
-        rect(x-3,y,8,2,'#79cecb')
-        rect(x,y-3,2,8,'#79cecb')
-    parts.append('</g>')
-    parts.append('<g font-family="system-ui,sans-serif" font-size="23" font-weight="600">')
-    parts.append('<text x="30" y="39" fill="#e9f2ff">Last 30 days</text>')
-    parts.append(f'<text x="216" y="39" fill="#7df4da">{label}</text></g>')
-    for i,n in enumerate(values):
-        x=32+i*30
-        color = '#ffca5e' if n>=4 else '#54dabf' if n else '#334968'
-        rect(x,107,25,17,color)
-        rect(x,107,25,3,'#fff0a4' if n>=4 else '#b6ffe3' if n else '#526989')
-        rect(x,124,25,3,'#9f6347' if n>=4 else '#226674' if n else '#263950')
-        if n:
-            rect(x+10,113,5,5,'#724b34' if n>=4 else '#1a5b60')
-    parts.append('<g class="cat"><g class="bob">')
-    # Pixel cat. Resting position is also a complete still for motion-reduced views.
-    pixels = [
-        '          #    # ',
-        '         ##   ## ',
-        '         #p###p# ',
-        '  ##     ####### ',
-        ' #      ##d###d# ',
-        ' #    ###########',
-        '  #######wwwwwww ',
-        '    #####wwwddw  ',
-        '    ######wwww   ',
-        '    ##  ##  ##   ',
-        '   ww   ww  ww   ']
-    for row,line in enumerate(pixels):
-        for col,pixel in enumerate(line):
-            if pixel != ' ':
-                rect(880+col*3,70+row*3,3,3,{'#':'#ffb857','w':'#fff0cf','p':'#e3775b','d':'#0a1022'}[pixel])
-    parts.append('</g></g></svg>')
+def chart(values):
+    """Render one bar per day. Days with no commits have only a baseline."""
+    if len(values) != 30 or any(type(n) is not int or n < 0 for n in values):
+        raise ValueError("Expected 30 non-negative daily counts")
+    total = commit_label(sum(values))
+    height_scale = 60 / max(1, max(values))
+    parts = [f"""<svg xmlns="http://www.w3.org/2000/svg" width="960" height="138" viewBox="0 0 960 138" role="img">
+  <title>{total} in the last 30 days</title>
+  <desc>Daily commits to my public repositories, from oldest to newest. The rightmost bar represents today.</desc>
+  <defs>
+    <linearGradient id="bar" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#83e6ed"/><stop offset="1" stop-color="#5b90ff"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="138" rx="14" fill="#101b30"/>
+  <g font-family="system-ui,-apple-system,Segoe UI,sans-serif">
+    <text x="34" y="52" font-size="21" font-weight="500" fill="#acbed9">Last 30 days</text>
+    <text x="33" y="93" font-size="29" font-weight="650" fill="#f1f7ff">{total}</text>
+  </g>
+  <path d="M357 31H926 M357 63H926" fill="none" stroke="#23334c" stroke-dasharray="3 6"/>
+"""]
+    for index, n in enumerate(values):
+        x = 358 + index * 19
+        height = max(8, round(height_scale * n)) if n else 4
+        color = "url(#bar)" if n else "#475d7b"
+        parts.append(f'  <rect x="{x}" y="{99-height}" width="12" height="{height}" rx="2" fill="{color}"><title>{commit_label(n)}</title></rect>')
+    parts.append('</svg>')
     return '\n'.join(parts)+'\n'
 
 def main():
-    values=activity(datetime.now(TZ).date())
-    line = workshop()
-    readme = ROOT/'README.md'
-    md = readme.read_text(encoding='utf-8')
-    opening,closing = '<!-- workshop -->','<!-- /workshop -->'
-    if md.count(opening)!=1 or md.count(closing)!=1:
-        raise ValueError('Missing README markers')
-    md = md[:md.index(opening)]+opening+'\n'+line+'\n'+md[md.index(closing):]
-    readme.write_text(md,encoding='utf-8')
-    (ROOT/'assets/activity.svg').write_text(runner(values),encoding='utf-8')
-    print(commit_label(values), 'in the last 30 days')
+    counts = activity(datetime.now(TZ).date())
+    (ROOT / 'assets/public-commits.svg').write_text(chart(counts), encoding='utf-8')
+    print(commit_label(sum(counts)), 'in the last 30 days')
 
-if __name__=='__main__':
+if __name__ == '__main__':
     main()

@@ -1,13 +1,5 @@
-[![MDF Studio pixel workbench. Open the Game Arcade.](assets/studio.gif)](https://madifeng.github.io/)
+![Hi, I’m madifeng.](assets/hello.svg)
 
-### Hi, I’m madifeng 👋
+**[Public repositories](https://github.com/madifeng?tab=repositories)** &nbsp; · &nbsp; [Recent commits](https://github.com/search?q=author%3Amadifeng+user%3Amadifeng+is%3Apublic&type=commits) &nbsp; · &nbsp; [MDF Studio](https://madifeng.github.io/)
 
-**[🎮 Game Arcade](https://madifeng.github.io/)**<br>
-Can you survive five waves in District 7? Play **Zombie Crisis** [solo](https://madifeng.github.io/zombie-crisis/?mode=solo) or [with a friend on one screen](https://madifeng.github.io/zombie-crisis/?mode=duo).
-
-<!-- workshop -->
-**[🧰 MOD Workshop](https://madifeng.github.io/mods/)**<br>
-My first Steam mod will appear here with screenshots, installation steps, and release notes.
-<!-- /workshop -->
-
-![Public commits over the last 30 days. Each lit tile marks a day with commits.](assets/activity.svg)
+![Daily commits to my public repositories over the last 30 days.](assets/public-commits.svg)

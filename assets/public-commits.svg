@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="138" viewBox="0 0 960 138" role="img">
+  <title>7 public commits in the last 30 days</title>
+  <desc>Daily commits to my public repositories, from oldest to newest. The rightmost bar represents today.</desc>
+  <defs>
+    <linearGradient id="bar" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#83e6ed"/><stop offset="1" stop-color="#5b90ff"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="138" rx="14" fill="#101b30"/>
+  <g font-family="system-ui,-apple-system,Segoe UI,sans-serif">
+    <text x="34" y="52" font-size="21" font-weight="500" fill="#acbed9">Last 30 days</text>
+    <text x="33" y="93" font-size="29" font-weight="650" fill="#f1f7ff">7 public commits</text>
+  </g>
+  <path d="M357 31H926 M357 63H926" fill="none" stroke="#23334c" stroke-dasharray="3 6"/>
+
+  <rect x="358" y="95" width="12" height="4" rx="2" fill="#475d7b"><title>0 public commits</title></rect>
+  <rect x="377" y="95" width="12" height="4" rx="2" fill="#475d7b"><title>0 public commits</title></rect>
+  <rect x="396" y="95" width="12" height="4" rx="2" fill="#475d7b"><title>0 public commits</title></rect>
+  <rect x="415" y="95" width="12" height="4" rx="2" fill="#475d7b"><title>0 public commits</title></rect>
+  <rect x="434" y="95" width="12" height="4" rx="2" fill="#475d7b"><title>0 public commits</title></rect>
+  <rect x="453" y="95" width="12" height="4" rx="2" fill="#475d7b"><title>0 public commits</title></rect>
+  <rect x="472" y="95" width="12" height="4" rx="2" fill="#475d7b"><title>0 public commits</title></rect>
+  <rect x="491" y="95" width="12" height="4" rx="2" fill="#475d7b"><title>0 public commits</title></rect>
+  <rect x="510" y="95" width="12" height="4" rx="2" fill="#475d7b"><title>0 public commits</title></rect>
+  <rect x="529" y="95" width="12" height="4" rx="2" fill="#475d7b"><title>0 public commits</title></rect>
+  <rect x="548" y="95" width="12" height="4" rx="2" fill="#475d7b"><title>0 public commits</title></rect>
+  <rect x="567" y="95" width="12" height="4" rx="2" fill="#475d7b"><title>0 public commits</title></rect>
+  <rect x="586" y="95" width="12" height="4" rx="2" fill="#475d7b"><title>0 public commits</title></rect>
+  <rect x="605" y="95" width="12" height="4" rx="2" fill="#475d7b"><title>0 public commits</title></rect>
+  <rect x="624" y="95" width="12" height="4" rx="2" fill="#475d7b"><title>0 public commits</title></rect>
+  <rect x="643" y="95" width="12" height="4" rx="2" fill="#475d7b"><title>0 public commits</title></rect>
+  <rect x="662" y="95" width="12" height="4" rx="2" fill="#475d7b"><title>0 public commits</title></rect>
+  <rect x="681" y="95" width="12" height="4" rx="2" fill="#475d7b"><title>0 public commits</title></rect>
+  <rect x="700" y="95" width="12" height="4" rx="2" fill="#475d7b"><title>0 public commits</title></rect>
+  <rect x="719" y="95" width="12" height="4" rx="2" fill="#475d7b"><title>0 public commits</title></rect>
+  <rect x="738" y="95" width="12" height="4" rx="2" fill="#475d7b"><title>0 public commits</title></rect>
+  <rect x="757" y="95" width="12" height="4" rx="2" fill="#475d7b"><title>0 public commits</title></rect>
+  <rect x="776" y="95" width="12" height="4" rx="2" fill="#475d7b"><title>0 public commits</title></rect>
+  <rect x="795" y="95" width="12" height="4" rx="2" fill="#475d7b"><title>0 public commits</title></rect>
+  <rect x="814" y="95" width="12" height="4" rx="2" fill="#475d7b"><title>0 public commits</title></rect>
+  <rect x="833" y="95" width="12" height="4" rx="2" fill="#475d7b"><title>0 public commits</title></rect>
+  <rect x="852" y="95" width="12" height="4" rx="2" fill="#475d7b"><title>0 public commits</title></rect>
+  <rect x="871" y="95" width="12" height="4" rx="2" fill="#475d7b"><title>0 public commits</title></rect>
+  <rect x="890" y="95" width="12" height="4" rx="2" fill="#475d7b"><title>0 public commits</title></rect>
+  <rect x="909" y="39" width="12" height="60" rx="2" fill="url(#bar)"><title>7 public commits</title></rect>
+</svg>
